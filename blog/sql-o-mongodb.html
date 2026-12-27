@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL o MongoDB: cómo elijo según el problema · Víctor Gracia Muñoz</title>
+<meta name="description" content="Tres preguntas para decidir entre una base de datos relacional y una no relacional.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">Víctor Gracia</a>
+  <ul><li><a class="l" href="../index.html#proyectos">Proyectos</a></li><li><a class="l" href="../index.html#blog">Blog</a></li><li><a class="l" href="../index.html#contacto">Contacto</a></li></ul>
+</div></header>
+<article class="article">
+  <a class="back" href="../index.html#blog">← Volver al blog</a>
+  <p class="eyebrow">Ingeniería de datos</p>
+  <h1>SQL o MongoDB: cómo elijo según el problema</h1>
+  <p class="meta">Víctor Gracia Muñoz · Diciembre 2026</p>
+
+  <p>En la carrera trabajamos con bases de datos relacionales y no relacionales, y la pregunta que más se repite es «¿cuál uso?». Al principio pensaba que una era la moderna y la otra la antigua. No es así: resuelven problemas distintos. Esto es lo que he aprendido hasta ahora, escrito como estudiante.</p>
+
+  <h2>La diferencia de fondo</h2>
+  <p>Una base relacional (SQL) guarda los datos en tablas con un esquema fijo y relaciona unas tablas con otras mediante claves. Una base de documentos como MongoDB guarda documentos con formato JSON, y cada uno puede tener campos distintos y datos anidados.</p>
+
+  <pre><code>-- SQL: un pedido y sus líneas viven en tablas relacionadas
+SELECT p.id, c.nombre, SUM(l.cantidad * l.precio) AS total
+FROM pedidos p
+JOIN clientes c ON c.id = p.cliente_id
+JOIN lineas l ON l.pedido_id = p.id
+GROUP BY p.id, c.nombre;</code></pre>
+
+  <pre><code>// MongoDB: el pedido es un único documento con sus líneas dentro
+db.pedidos.insertOne({
+  cliente: "Ana",
+  lineas: [
+    { producto: "Camiseta", cantidad: 2, precio: 15 },
+    { producto: "Gorra",    cantidad: 1, precio: 12 }
+  ]
+});</code></pre>
+
+  <h2>Tres preguntas para decidir</h2>
+  <ol>
+    <li><strong>¿Mis datos tienen relaciones fuertes entre sí?</strong> Si hay muchas entidades que se cruzan (clientes, pedidos, productos, pagos) y necesito consultas que las unan de formas que aún no conozco, SQL encaja muy bien.</li>
+    <li><strong>¿Mi esquema es estable o cambia mucho?</strong> Si cada elemento tiene atributos diferentes, como un catálogo con productos muy distintos, un documento flexible evita rellenar columnas vacías.</li>
+    <li><strong>¿Cómo voy a leer los datos?</strong> Si casi siempre pido «el pedido entero» de una vez, guardarlo junto en un documento es cómodo y rápido. Si hago análisis variados con agregaciones y cruces, SQL suele ser más natural.</li>
+  </ol>
+
+  <h2>Resumen rápido</h2>
+  <table class="table">
+    <tr><th></th><th>SQL</th><th>MongoDB</th></tr>
+    <tr><td>Esquema</td><td>Fijo, definido de antemano</td><td>Flexible, por documento</td></tr>
+    <tr><td>Relaciones</td><td>Claves y <code>JOIN</code></td><td>Datos anidados o referencias</td></tr>
+    <tr><td>Encaja mejor en</td><td>Datos muy relacionados y consultas variadas</td><td>Datos con forma cambiante y lectura por documento</td></tr>
+  </table>
+
+  <h2>Lo que me llevo</h2>
+  <p>La pregunta correcta no es «cuál es mejor», sino «qué forma tienen mis datos y cómo los voy a usar». Hoy las dos tecnologías se parecen más de lo que parece: las bases SQL modernas aceptan columnas JSON y MongoDB admite transacciones, así que la decisión es menos radical que antes. Aun así, empezar por entender el problema antes de elegir la herramienta me ha ahorrado más de un error, y es la misma lección que he sacado de mis proyectos.</p>
+</article>
+<footer><div class="wrap"><div class="row"><span>© 2026 Víctor Gracia Muñoz</span><span><a href="../index.html">Volver a la web</a></span></div></div></footer>
+</body></html>
